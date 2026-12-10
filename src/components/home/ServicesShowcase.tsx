@@ -1,18 +1,21 @@
-import { useState } from "react";
 import { Check } from "lucide-react";
 import { services } from "@/data/services";
 import { CtaLink } from "@/components/common/Button";
 import { TypingGradient } from "@/components/common/TypingGradient";
 import { cn } from "@/lib/utils";
 
-export function ServicesShowcase() {
-  const [active, setActive] = useState(0);
-  const s = services[active] ?? services[0]!;
+const toneAccent: Record<string, string> = {
+  blue: "bg-[var(--color-primary-blue)]",
+  orange: "bg-[var(--color-accent-orange)]",
+  cyan: "bg-[var(--color-light-cyan)]",
+  mix: "bg-[var(--color-bright-orange)]",
+};
 
+export function ServicesShowcase() {
   return (
-    <section id="services" className="container-x bg-white py-20">
+    <section id="services" className="container-x bg-white py-16 md:py-20">
       {/* Numbered editorial split header */}
-      <div className="grid gap-8 border-t border-border pt-12 lg:grid-cols-[0.42fr_1fr]">
+      <div className="grid gap-6 border-t border-border pt-10 md:gap-8 md:pt-12 lg:grid-cols-[0.42fr_1fr]">
         <div>
           <span className="text-5xl font-bold leading-none text-primary md:text-6xl">01</span>
           <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -29,99 +32,71 @@ export function ServicesShowcase() {
         </div>
       </div>
 
-      {/* Unified horizontal tabination container */}
-      <div className="mt-12 overflow-hidden rounded-xl border border-border bg-white shadow-soft">
-        <div
-          className="grid grid-cols-1 divide-y divide-border border-b border-border sm:grid-cols-4 lg:grid-cols-4 lg:divide-x lg:divide-y-0"
-          role="tablist"
-          aria-label="Services"
-        >
-          {services.map((item, i) => {
-            const isActive = i === active;
-            return (
-              <button
-                key={item.id}
-                id={`service-tab-${item.id}`}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-controls={`service-panel-${item.id}`}
-                onClick={() => setActive(i)}
-                className={cn(
-                  "relative flex flex-col items-start gap-2 bg-white px-6 py-5 text-left",
-                  isActive
-                    ? "text-navy"
-                    : "text-foreground/60 hover:text-navy",
-                )}
-              >
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[2.5px] bg-primary"
-                  />
-                )}
-                <div className="flex w-full items-center justify-between gap-3">
-                  <span className="font-mono text-xs font-semibold text-primary tabular-nums">
-                    {item.num}
-                  </span>
-                  <span
-                    className={cn(
-                      "grid size-8 place-items-center rounded-lg border",
-                      isActive
-                        ? "border-primary/40 bg-primary/10 text-primary"
-                        : "border-border bg-white text-muted-foreground",
-                    )}
-                  >
-                    <item.icon className="size-4" />
-                  </span>
-                </div>
-                <span className="text-base font-bold leading-snug text-navy">
-                  {item.title}
+      {/* Sticky stacked cards on desktop (min-width: 992px), clean vertical stack on mobile/tablet */}
+      <div className="mt-10 flex flex-col gap-5 md:mt-12 min-[992px]:gap-8">
+        {services.map((s, i) => (
+          <article
+            key={s.id}
+            style={{ top: `${96 + i * 48}px`, zIndex: i + 1 }}
+            className="rounded-2xl border border-border bg-white shadow-soft min-[992px]:sticky"
+          >
+            {/* Compact top strip (visible across stacked edges on desktop) */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5 sm:px-7">
+              <div className="flex items-center gap-3">
+                <span
+                  className={cn(
+                    "size-2 shrink-0 rounded-full",
+                    toneAccent[s.tone] ?? "bg-primary",
+                  )}
+                />
+                <span className="font-mono text-xs font-semibold text-primary tabular-nums">
+                  {s.num}
                 </span>
-                <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                  {item.short}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div
-          key={s.id}
-          id={`service-panel-${s.id}`}
-          role="tabpanel"
-          aria-labelledby={`service-tab-${s.id}`}
-          className="grid items-center gap-8 p-8 md:p-10 lg:grid-cols-[1.1fr_0.9fr]"
-        >
-          <div>
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              {s.num} / 04 · Service Overview
-            </span>
-            <h3 className="mt-3 font-semibold text-navy">{s.title}</h3>
-            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
-              {s.description}
-            </p>
-            <div className="mt-8">
-              <CtaLink to="/services" hash={s.id}>
-                Explore {s.title}
-              </CtaLink>
+                <span className="text-sm font-bold text-navy sm:text-base">{s.title}</span>
+              </div>
+              <span className="hidden font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground sm:inline">
+                {s.num} / 04 · Discipline
+              </span>
             </div>
-          </div>
 
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            {s.features.map((f) => (
-              <li
-                key={f}
-                className="flex items-center gap-3 rounded-lg border border-border bg-white px-4 py-3.5 text-sm font-medium text-navy"
-              >
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-                  <Check className="size-3.5" />
-                </span>
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+            {/* Card body */}
+            <div className="grid items-center gap-6 p-5 sm:p-7 md:gap-8 md:p-9 min-[992px]:grid-cols-[1.1fr_0.9fr]">
+              <div>
+                <div className="inline-flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-white text-primary">
+                    <s.icon className="size-5" />
+                  </span>
+                  <span className="text-sm font-medium text-muted-foreground">{s.short}</span>
+                </div>
+
+                <h3 className="mt-4 font-semibold text-navy">{s.title}</h3>
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+                  {s.description}
+                </p>
+
+                <div className="mt-6 md:mt-8">
+                  <CtaLink to="/services" hash={s.id} className="w-full justify-between sm:w-auto">
+                    Explore {s.title}
+                  </CtaLink>
+                </div>
+              </div>
+
+              <ul className="grid gap-2.5 sm:grid-cols-2 min-[992px]:grid-cols-1">
+                {s.features.map((f) => (
+                  <li
+                    key={f}
+                    className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 text-sm font-medium text-navy sm:text-base"
+                  >
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                      <Check className="size-3.5" />
+                    </span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
