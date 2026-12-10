@@ -4,11 +4,34 @@ import { CtaLink } from "@/components/common/Button";
 import { TypingGradient } from "@/components/common/TypingGradient";
 import { HeroVisual } from "@/components/home/HeroVisual";
 
-const disciplineIndex = [
-  { label: "Web Development", to: "/services" as const, hash: "web-development" },
-  { label: "Creative Design", to: "/services" as const, hash: "creative-design" },
-  { label: "AI & Automation", to: "/services" as const, hash: "ai-automation" },
-  { label: "11 Career Courses", to: "/courses" as const },
+const buildCards = [
+  {
+    tag: "Web Engineering",
+    title: "Custom Websites & Apps",
+    desc: "Fast React, Node.js and scalable full-stack platforms.",
+    to: "/services" as const,
+    hash: "web-development",
+  },
+  {
+    tag: "AI & Workflows",
+    title: "AI Automation & Agents",
+    desc: "Intelligent assistants, data pipelines and team tools.",
+    to: "/services" as const,
+    hash: "ai-automation",
+  },
+  {
+    tag: "Brand & Product",
+    title: "UI/UX & Design Systems",
+    desc: "Clean Figma systems, visual identity and interfaces.",
+    to: "/services" as const,
+    hash: "creative-design",
+  },
+  {
+    tag: "Career Academy",
+    title: "Project-Based Courses",
+    desc: "11 hands-on tech, AI, design and marketing tracks.",
+    to: "/courses" as const,
+  },
 ] as const;
 
 export function HomeHero() {
@@ -22,39 +45,57 @@ export function HomeHero() {
         <span className="font-mono">Mohali, India · Global Delivery</span>
       </div>
 
-      <h1 className="mt-8 max-w-5xl">
-        Build Your <TypingGradient text="Digital" /> Future.
-      </h1>
-
-      <div className="mt-10 grid items-start gap-10 border-t border-border pt-8 lg:grid-cols-[0.9fr_1.1fr]">
-        {/* Left hairline quick-index list (Sagmetic editorial split) */}
-        <nav aria-label="Primary offerings" className="divide-y divide-border border-b border-border">
-          {disciplineIndex.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              {...("hash" in item ? { hash: item.hash } : {})}
-              className="flex items-center justify-between py-3.5 text-sm font-medium text-navy hover:text-primary"
-            >
-              <span>{item.label}</span>
-              <ArrowRight className="size-4 text-muted-foreground" />
-            </Link>
-          ))}
-        </nav>
-
-        {/* Right intro copy + CTAs */}
+      {/* Two-column banner: copy & CTAs on left, compact animated flowchart on right */}
+      <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
         <div>
-          <p className="max-w-xl leading-relaxed text-muted-foreground">
+          <h1>
+            Build Your <TypingGradient text="Digital" /> Future.
+          </h1>
+          <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
             We transform ideas into powerful digital experiences through web development, creative design, and intelligent technology — and train teams with real-world skills.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <CtaLink to="/services">Explore Our Services</CtaLink>
             <CtaLink to="/contact" variant="outline">Let&apos;s Talk</CtaLink>
           </div>
         </div>
+
+        <HeroVisual />
       </div>
 
-      <HeroVisual />
+      {/* Four quick-start cards below the two-column banner */}
+      <div className="mt-14 border-t border-border pt-10">
+        <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Start a track
+        </span>
+        <h3 className="mt-2 font-semibold text-navy">
+          What do you need to <TypingGradient text="build?" />
+        </h3>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {buildCards.map((card) => (
+            <Link
+              key={card.title}
+              to={card.to}
+              {...("hash" in card ? { hash: card.hash } : {})}
+              className="flex flex-col justify-between rounded-xl border border-border bg-white p-5 hover:border-primary/50"
+            >
+              <div>
+                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                  {card.tag}
+                </span>
+                <p className="mt-2 text-base font-bold text-navy">{card.title}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">
+                  {card.desc}
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-navy">
+                Explore <ArrowRight className="size-3.5 text-primary" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

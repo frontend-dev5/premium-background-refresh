@@ -125,7 +125,7 @@
     line-height: 1.2;
     font-weight: 400;
     letter-spacing: normal;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -394,4 +394,15 @@
   font-size: clamp(3.5rem, 13vw, 12rem);
   font-weight: 700;
   line-height: 1;
+}
+
+.flow-path {
+  stroke-dasharray: 5 5;
+  animation: flow-dash 1.8s linear infinite;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
 }
