@@ -19,13 +19,13 @@ export function CtaLink({ variant = "primary", className, children, ...props }: 
     <Link
       {...props}
       className={cn(
-        "group inline-flex items-center gap-2.5 rounded-[8px] border px-6 py-3 text-base font-bold transition-all duration-300",
+        "group inline-flex items-center gap-2.5 rounded-[100px] border px-6 py-3 text-base font-bold transition-all duration-300",
         styles[variant],
         className,
       )}
     >
       {children}
-      <span className="grid size-7 place-items-center rounded-md bg-current/10 transition-transform duration-300 group-hover:rotate-45">
+      <span className="grid size-7 place-items-center rounded-full bg-current/10 transition-transform duration-300 group-hover:rotate-45">
         <ArrowUpRight className="size-4" />
       </span>
     </Link>
