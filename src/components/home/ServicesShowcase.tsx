@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { services } from "@/data/services";
 import { CtaLink } from "@/components/common/Button";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { TypingGradient } from "@/components/common/TypingGradient";
 import { cn } from "@/lib/utils";
 
 export const toneBg: Record<string, string> = {
@@ -17,7 +18,7 @@ export function ServicesShowcase() {
   const s = services[active] ?? services[0]!;
   return (
     <section className="container-x py-24">
-      <SectionHeading eyebrow="What we do" title={<>Services built around <span className="text-gradient">your growth</span></>} />
+      <SectionHeading eyebrow="What we do" title={<>Services built around <TypingGradient text="your growth" /></>} />
       <div className="mt-14 grid gap-6 lg:grid-cols-[0.9fr_1.3fr]">
         <div className="flex flex-col" role="tablist" aria-label="Services">
           {services.map((item, i) => (

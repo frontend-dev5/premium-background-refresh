@@ -4,6 +4,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectModal } from "@/components/projects/ProjectModal";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { CtaLink } from "@/components/common/Button";
+import { TypingGradient } from "@/components/common/TypingGradient";
 
 export function FeaturedProjects() {
   const [open, setOpen] = useState<Project | null>(null);
@@ -11,7 +12,7 @@ export function FeaturedProjects() {
   return (
     <section className="container-x py-28">
       <div className="flex flex-wrap items-end justify-between gap-8">
-        <SectionHeading eyebrow="Selected work" title={<>Ideas shaped into <span className="text-gradient">products</span></>} text="Sample concept projects that show how we approach design, development and growth." />
+        <SectionHeading eyebrow="Selected work" title={<>Ideas shaped into <TypingGradient text="products" /></>} text="Sample concept projects that show how we approach design, development and growth." />
         <CtaLink to="/projects" variant="outline">View All Projects</CtaLink>
       </div>
       <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-x-8">
