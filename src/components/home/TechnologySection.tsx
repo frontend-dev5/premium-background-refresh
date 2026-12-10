@@ -11,7 +11,7 @@ export function TechnologySection() {
       <div className="container-x relative z-10 grid gap-8 lg:grid-cols-2 lg:items-end">
         <div>
           <p data-reveal className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan"><span className="h-px w-8 bg-current" /> Expertise</p>
-          <h2 data-reveal="1" className="text-4xl font-semibold leading-[1.05] md:text-6xl">The tools behind <span className="text-gradient">every build</span></h2>
+          <h2 data-reveal="1">The tools behind <span className="text-gradient">every build</span></h2>
         </div>
         <p data-reveal="2" className="text-lg leading-relaxed text-navy-foreground/65 lg:max-w-md lg:justify-self-end">We pick proven, modern technology for each project — so what we build is fast, maintainable and ready to grow.</p>
       </div>
