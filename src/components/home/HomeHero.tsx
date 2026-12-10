@@ -11,7 +11,7 @@ export function HomeHero() {
       <div className="container-x relative z-10 grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <span className="hero-badge" data-reveal><span className="dot" /> Digital agency & technology studio</span>
-          <h1 data-reveal="1" className="mt-7 text-6xl font-semibold leading-[0.95] md:text-8xl xl:text-[7.5rem]">
+          <h1 data-reveal="1" className="mt-7">
             Build Your <span className="text-gradient">Digital</span> Future.
           </h1>
           <p data-reveal="2" className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">

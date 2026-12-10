@@ -6,10 +6,10 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { cn } from "@/lib/utils";
 
 export const toneBg: Record<string, string> = {
-  blue: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--brand-blue) 55%, transparent), transparent 70%)",
-  orange: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--brand-orange) 50%, transparent), transparent 70%)",
-  cyan: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--brand-cyan) 50%, transparent), transparent 70%)",
-  mix: "radial-gradient(60% 70% at 100% 0%, color-mix(in oklab, var(--brand-orange) 45%, transparent), transparent 70%), radial-gradient(60% 70% at 0% 100%, color-mix(in oklab, var(--brand-blue) 45%, transparent), transparent 70%)",
+  blue: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--color-primary-blue) 55%, transparent), transparent 70%)",
+  orange: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--color-accent-orange) 45%, var(--color-bright-orange) 20%), transparent 70%)",
+  cyan: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--color-light-cyan) 50%, transparent), transparent 70%)",
+  mix: "radial-gradient(60% 70% at 100% 0%, color-mix(in oklab, var(--color-bright-orange) 40%, var(--color-accent-orange) 20%), transparent 70%), radial-gradient(60% 70% at 0% 100%, color-mix(in oklab, var(--color-primary-blue) 45%, transparent), transparent 70%)",
 };
 
 export function ServicesShowcase() {

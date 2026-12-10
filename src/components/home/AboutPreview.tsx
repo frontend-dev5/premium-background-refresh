@@ -16,7 +16,7 @@ export function AboutPreview() {
       </div>
       <div className="order-1 lg:order-2">
         <p data-reveal className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary"><span className="h-px w-8 bg-current" /> Who we are</p>
-        <h2 data-reveal="1" className="text-4xl font-semibold leading-[1.05] md:text-6xl">Creative Thinking. Smart Technology. Meaningful Results.</h2>
+        <h2 data-reveal="1">Creative Thinking. Smart Technology. Meaningful Results.</h2>
         <p data-reveal="2" className="mt-6 text-lg leading-relaxed text-muted-foreground">
           Breep Sofbiz brings designers, developers and digital marketers together under one roof. We listen first, shape a clear plan, then design and build experiences that work hard for your business — from the first sketch to long after launch.
         </p>

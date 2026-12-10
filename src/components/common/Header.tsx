@@ -27,7 +27,7 @@ export function Header() {
       <div className="container-x">
         <div className={cn("flex items-center justify-between rounded-full px-4 py-2 transition-all duration-500 md:px-6", scrolled ? "glass shadow-soft" : "bg-transparent")}>
           <Logo />
-          <nav className="hidden items-center lg:flex" aria-label="Main">
+          <nav className="hidden items-center xl:flex" aria-label="Main">
             <Link to="/" className={linkCls} activeProps={activeCls} activeOptions={{ exact: true }}>Home</Link>
             <Dropdown label="Services" to="/services">
               {services.map((s) => (
@@ -51,10 +51,10 @@ export function Header() {
             <Link to="/contact" className={linkCls} activeProps={activeCls}>Contact</Link>
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/contact" className="hidden items-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-navy-foreground transition-colors hover:bg-primary sm:inline-flex">
+            <Link to="/contact" className="hidden items-center gap-1.5 rounded-[8px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white transition-all duration-300 hover:border-[var(--dark)] hover:bg-[var(--dark)] sm:inline-flex">
               Let's Talk <ArrowUpRight className="size-4" />
             </Link>
-            <button type="button" className="grid size-10 place-items-center rounded-full border border-border bg-card lg:hidden" onClick={() => setMobile(true)} aria-label="Open menu">
+            <button type="button" className="grid size-10 place-items-center rounded-full border border-border bg-card xl:hidden" onClick={() => setMobile(true)} aria-label="Open menu">
               <Menu className="size-5" />
             </button>
           </div>
@@ -62,7 +62,7 @@ export function Header() {
       </div>
 
       {/* Mobile menu */}
-      <div className={cn("fixed inset-0 z-50 bg-navy text-navy-foreground transition-all duration-500 lg:hidden", mobile ? "visible opacity-100" : "invisible opacity-0")}>
+      <div className={cn("fixed inset-0 z-50 bg-navy text-navy-foreground transition-all duration-500 xl:hidden", mobile ? "visible opacity-100" : "invisible opacity-0")}>
         <div className="container-x flex items-center justify-between py-6">
           <Logo light />
           <button type="button" onClick={() => setMobile(false)} aria-label="Close menu" className="grid size-10 place-items-center rounded-full border border-white/20"><X className="size-5" /></button>

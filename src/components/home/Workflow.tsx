@@ -14,7 +14,7 @@ export function Workflow({ dark = true }: { dark?: boolean }) {
       <Waves light={!dark} />
       <div className="container-x relative z-10">
         <p data-reveal className={`mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${dark ? "text-cyan" : "text-primary"}`}><span className="h-px w-8 bg-current" /> How we work</p>
-        <h2 data-reveal="1" className="max-w-3xl text-4xl font-semibold leading-[1.05] md:text-6xl">Four steps from idea to impact</h2>
+        <h2 data-reveal="1" className="max-w-3xl">Four steps from idea to impact</h2>
         <div className="relative mt-16 grid gap-6 md:grid-cols-4">
           <div className={`absolute left-0 right-0 top-7 hidden h-px md:block ${dark ? "bg-white/15" : "bg-border"}`} />
           {steps.map((s, i) => (

@@ -3,10 +3,10 @@ import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 const hues: Record<Project["hue"], string> = {
-  blue: "radial-gradient(80% 90% at 20% 10%, var(--brand-cyan), var(--brand-blue) 55%, oklch(0.3 0.07 245))",
-  orange: "radial-gradient(80% 90% at 80% 10%, oklch(0.88 0.12 80), var(--brand-orange) 55%, oklch(0.5 0.14 45))",
-  cyan: "radial-gradient(80% 90% at 30% 20%, oklch(0.93 0.06 200), var(--brand-cyan) 50%, var(--brand-blue))",
-  navy: "radial-gradient(70% 80% at 70% 20%, var(--brand-blue), var(--brand-navy) 70%)",
+  blue: "radial-gradient(80% 90% at 20% 10%, var(--color-light-cyan), var(--color-primary-blue) 55%, var(--color-dark-navy))",
+  orange: "radial-gradient(80% 90% at 80% 10%, var(--color-accent-orange), var(--color-amber) 52%, var(--color-bright-orange))",
+  cyan: "radial-gradient(80% 90% at 30% 20%, color-mix(in oklab, var(--color-light-cyan) 70%, var(--color-white)), var(--color-light-cyan) 48%, var(--color-primary-blue))",
+  navy: "radial-gradient(70% 80% at 70% 20%, var(--color-primary-blue), var(--color-dark-navy) 72%)",
 };
 
 export function ProjectCard({ project, tall, onOpen }: { project: Project; tall?: boolean; onOpen?: () => void }) {
