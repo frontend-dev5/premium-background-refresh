@@ -51,7 +51,7 @@ export function Header() {
             <Link to="/contact" className={linkCls} activeProps={activeCls}>Contact</Link>
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/contact" className="hidden items-center gap-1.5 rounded-[8px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white transition-all duration-300 hover:border-[var(--dark)] hover:bg-[var(--dark)] sm:inline-flex">
+            <Link to="/contact" className="hidden items-center gap-1.5 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white transition-all duration-300 hover:border-[var(--dark)] hover:bg-[var(--dark)] sm:inline-flex">
               Let's Talk <ArrowUpRight className="size-4" />
             </Link>
             <button type="button" className="grid size-10 place-items-center rounded-full border border-border bg-card xl:hidden" onClick={() => setMobile(true)} aria-label="Open menu">

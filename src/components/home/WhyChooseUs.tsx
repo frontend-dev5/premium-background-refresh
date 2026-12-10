@@ -1,5 +1,6 @@
 import { Gem, Sparkles, Cpu, TrendingUp } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { TypingGradient } from "@/components/common/TypingGradient";
 
 const points = [
   { icon: Gem, title: "Quality", text: "Careful craft at every step — clean code, polished design and thorough testing." },
@@ -13,7 +14,7 @@ export function WhyChooseUs() {
     <section className="container-x py-28">
       <div className="grid gap-16 lg:grid-cols-[1fr_1.2fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading eyebrow="Why Breep Sofbiz" title={<>A partner that cares about <span className="text-gradient">the result</span></>} text="We don't just deliver files and disappear. We work alongside you to build something that keeps paying off." />
+          <SectionHeading eyebrow="Why Breep Sofbiz" title={<>A partner that cares about <TypingGradient text="the result" /></>} text="We don't just deliver files and disappear. We work alongside you to build something that keeps paying off." />
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           {points.map((p, i) => (
