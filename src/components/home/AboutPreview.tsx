@@ -46,7 +46,7 @@ export function AboutPreview() {
           <span className="h-px w-8 bg-current" /> Who we are
         </p>
         <h2 data-reveal="1">Creative Thinking. Smart Technology. Meaningful Results.</h2>
-        <p data-reveal="2" className="mt-6 text-lg leading-relaxed text-muted-foreground">
+        <p data-reveal="2" className="mt-6 leading-relaxed text-muted-foreground">
           Breep Sofbiz brings designers, developers and digital marketers together under one roof. We listen first, shape a clear plan, then design and build experiences that work hard for your business — from the first sketch to long after launch.
         </p>
         <div data-reveal="3" className="mt-8 grid grid-cols-3 gap-4 border-y border-border py-6">

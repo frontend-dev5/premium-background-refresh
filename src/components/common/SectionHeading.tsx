@@ -7,7 +7,7 @@ export function SectionHeading({ eyebrow, title, text, center, className }: { ey
         <span className="h-px w-8 bg-current" /> {eyebrow}
       </p>
       <h2 data-reveal="1">{title}</h2>
-      {text && <p data-reveal="2" className="mt-5 text-lg leading-relaxed opacity-70">{text}</p>}
+      {text && <p data-reveal="2" className="mt-5 leading-relaxed opacity-70">{text}</p>}
     </div>
   );
 }

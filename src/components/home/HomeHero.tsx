@@ -40,7 +40,7 @@ export function HomeHero() {
           <h1 data-reveal="1" className="mt-7">
             Build Your <TypingGradient text="Digital" /> Future.
           </h1>
-          <p data-reveal="2" className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+          <p data-reveal="2" className="mt-7 max-w-xl leading-relaxed text-muted-foreground">
             We transform ideas into powerful digital experiences through web development, creative design, and intelligent technology.
           </p>
           <div data-reveal="3" className="mt-10 flex flex-wrap gap-3">

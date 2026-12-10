@@ -8,7 +8,7 @@ export function PageHero({ badge, title, text, children }: { badge: string; titl
       <div className="container-x relative z-10">
         <span className="hero-badge" data-reveal><span className="dot" />{badge}</span>
         <h1 data-reveal="1" className="mt-6 max-w-5xl">{title}</h1>
-        <p data-reveal="2" className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{text}</p>
+        <p data-reveal="2" className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">{text}</p>
         {children}
       </div>
     </section>

@@ -14,7 +14,7 @@ export function TechnologySection() {
           <p data-reveal className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan"><span className="h-px w-8 bg-current" /> Expertise</p>
           <h2 data-reveal="1">The tools behind <TypingGradient text="every build" /></h2>
         </div>
-        <p data-reveal="2" className="text-lg leading-relaxed text-navy-foreground/65 lg:max-w-md lg:justify-self-end">We pick proven, modern technology for each project — so what we build is fast, maintainable and ready to grow.</p>
+        <p data-reveal="2" className="leading-relaxed text-navy-foreground/65 lg:max-w-md lg:justify-self-end">We pick proven, modern technology for each project — so what we build is fast, maintainable and ready to grow.</p>
       </div>
       <div className="relative z-10 mt-16 flex flex-col gap-5">
         {[row1, row2].map((row, r) => (

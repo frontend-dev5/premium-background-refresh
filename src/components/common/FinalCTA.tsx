@@ -9,7 +9,7 @@ export function FinalCTA({ title = "Have an Idea? Let's Build Something Great.",
         <Waves />
         <div className="relative z-10 mx-auto max-w-3xl">
           <h2 data-reveal>{title}</h2>
-          <p data-reveal="1" className="mx-auto mt-6 max-w-xl text-lg text-navy-foreground/70">{text}</p>
+          <p data-reveal="1" className="mx-auto mt-6 max-w-xl text-navy-foreground/70">{text}</p>
           <div data-reveal="2" className="mt-10 flex flex-wrap justify-center gap-3">
             <CtaLink to="/contact" variant="accent">Start a Project</CtaLink>
             <CtaLink to="/services" variant="light">Explore Services</CtaLink>
