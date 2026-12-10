@@ -2,54 +2,125 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { services } from "@/data/services";
 import { CtaLink } from "@/components/common/Button";
-import { SectionHeading } from "@/components/common/SectionHeading";
 import { TypingGradient } from "@/components/common/TypingGradient";
 import { cn } from "@/lib/utils";
-
-export const toneBg: Record<string, string> = {
-  blue: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--color-primary-blue) 55%, transparent), transparent 70%)",
-  orange: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--color-accent-orange) 45%, var(--color-bright-orange) 20%), transparent 70%)",
-  cyan: "radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--color-light-cyan) 50%, transparent), transparent 70%)",
-  mix: "radial-gradient(60% 70% at 100% 0%, color-mix(in oklab, var(--color-bright-orange) 40%, var(--color-accent-orange) 20%), transparent 70%), radial-gradient(60% 70% at 0% 100%, color-mix(in oklab, var(--color-primary-blue) 45%, transparent), transparent 70%)",
-};
 
 export function ServicesShowcase() {
   const [active, setActive] = useState(0);
   const s = services[active] ?? services[0]!;
+
   return (
-    <section className="container-x py-24">
-      <SectionHeading eyebrow="What we do" title={<>Services built around <TypingGradient text="your growth" /></>} />
-      <div className="mt-14 grid gap-6 lg:grid-cols-[0.9fr_1.3fr]">
-        <div className="flex flex-col justify-center" role="tablist" aria-label="Services">
-          {services.map((item, i) => (
-            <button
-              key={item.id}
-              role="tab"
-              aria-selected={i === active}
-              onClick={() => setActive(i)}
-              className={cn("group relative flex items-center gap-5 border-b border-border py-6 text-left transition-colors", i === active ? "text-foreground" : "text-foreground/45 hover:text-foreground/80")}
-            >
-              <span className={cn("absolute bottom-[-1px] left-0 h-0.5 bg-brand-gradient transition-all duration-700", i === active ? "w-full" : "w-0")} />
-              <span className="text-sm font-medium tabular-nums">{item.num}</span>
-              <span className="text-2xl font-semibold md:text-3xl">{item.title}</span>
-            </button>
-          ))}
+    <section id="services" className="container-x bg-white py-20">
+      {/* Numbered editorial split header */}
+      <div className="grid gap-8 border-t border-border pt-12 lg:grid-cols-[0.42fr_1fr]">
+        <div>
+          <span className="text-5xl font-bold leading-none text-primary md:text-6xl">01</span>
+          <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Disciplines
+          </span>
         </div>
-        <div key={s.id} className="section-dark grain animate-in fade-in slide-in-from-bottom-4 relative min-h-[460px] overflow-hidden rounded-[2rem] p-8 duration-700 md:p-12" role="tabpanel">
-          <div className="absolute inset-0" style={{ background: toneBg[s.tone] }} />
-          <s.icon className="absolute -bottom-10 -right-10 size-72 text-white/[0.06]" strokeWidth={1} />
-          <div className="relative z-10 flex h-full flex-col">
-            <span className="glass-dark grid size-14 place-items-center rounded-2xl"><s.icon className="size-6 text-accent" /></span>
-            <p className="mt-8 text-sm text-navy-foreground/55">{s.num} / 04</p>
-            <h3 className="mt-2 text-3xl font-semibold md:text-4xl">{s.title}</h3>
-            <p className="mt-4 max-w-xl leading-relaxed text-navy-foreground/75">{s.description}</p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {s.features.map((f) => (
-                <li key={f} className="flex items-center gap-3 text-sm"><span className="grid size-6 place-items-center rounded-full bg-accent text-accent-foreground"><Check className="size-3.5" /></span>{f}</li>
-              ))}
-            </ul>
-            <div className="mt-auto pt-10"><CtaLink to="/services" hash={s.id} variant="light">Explore {s.title}</CtaLink></div>
+        <div>
+          <h2>
+            Services built around <TypingGradient text="your growth" />
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+            Four focused capabilities delivered by one integrated team — from discovery and UI design to production engineering and marketing.
+          </p>
+        </div>
+      </div>
+
+      {/* Unified horizontal tabination container */}
+      <div className="mt-12 overflow-hidden rounded-xl border border-border bg-white shadow-soft">
+        <div
+          className="grid grid-cols-1 divide-y divide-border border-b border-border sm:grid-cols-4 lg:grid-cols-4 lg:divide-x lg:divide-y-0"
+          role="tablist"
+          aria-label="Services"
+        >
+          {services.map((item, i) => {
+            const isActive = i === active;
+            return (
+              <button
+                key={item.id}
+                id={`service-tab-${item.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={`service-panel-${item.id}`}
+                onClick={() => setActive(i)}
+                className={cn(
+                  "relative flex flex-col items-start gap-2 bg-white px-6 py-5 text-left",
+                  isActive
+                    ? "text-navy"
+                    : "text-foreground/60 hover:text-navy",
+                )}
+              >
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[2.5px] bg-primary"
+                  />
+                )}
+                <div className="flex w-full items-center justify-between gap-3">
+                  <span className="font-mono text-xs font-semibold text-primary tabular-nums">
+                    {item.num}
+                  </span>
+                  <span
+                    className={cn(
+                      "grid size-8 place-items-center rounded-lg border",
+                      isActive
+                        ? "border-primary/40 bg-primary/10 text-primary"
+                        : "border-border bg-white text-muted-foreground",
+                    )}
+                  >
+                    <item.icon className="size-4" />
+                  </span>
+                </div>
+                <span className="text-base font-bold leading-snug text-navy">
+                  {item.title}
+                </span>
+                <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                  {item.short}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          key={s.id}
+          id={`service-panel-${s.id}`}
+          role="tabpanel"
+          aria-labelledby={`service-tab-${s.id}`}
+          className="grid items-center gap-8 p-8 md:p-10 lg:grid-cols-[1.1fr_0.9fr]"
+        >
+          <div>
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              {s.num} / 04 · Service Overview
+            </span>
+            <h3 className="mt-3 font-semibold text-navy">{s.title}</h3>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
+              {s.description}
+            </p>
+            <div className="mt-8">
+              <CtaLink to="/services" hash={s.id}>
+                Explore {s.title}
+              </CtaLink>
+            </div>
           </div>
+
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {s.features.map((f) => (
+              <li
+                key={f}
+                className="flex items-center gap-3 rounded-lg border border-border bg-white px-4 py-3.5 text-sm font-medium text-navy"
+              >
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                  <Check className="size-3.5" />
+                </span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

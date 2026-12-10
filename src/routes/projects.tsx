@@ -14,7 +14,7 @@ function Page() {
   return (
     <div ref={ref}>
       <PageHero badge="Projects" title="Projects" text="Sample concept projects across web, design, AI and marketing." />
-      <FeaturedProjects />
+      <FeaturedProjects showAll />
       <FinalCTA />
     </div>
   );

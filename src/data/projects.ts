@@ -5,14 +5,15 @@ export type Project = {
   description: string;
   tags: string[];
   hue: "blue" | "orange" | "cyan" | "navy";
+  image?: string;
 };
 
 // Sample concept projects — replace with real client work.
 export const projects: Project[] = [
-  { id: "nova-commerce", title: "Nova Commerce", category: "Web Development", description: "A concept headless storefront with fast product search and a one-page checkout.", tags: ["React", "Shopify", "Node.js"], hue: "blue" },
-  { id: "pulse-assist", title: "Pulse Assist", category: "AI & Automation", description: "A concept support assistant that answers questions from a company knowledge base.", tags: ["Python", "AI", "API"], hue: "cyan" },
-  { id: "terra-studio", title: "Terra Studio", category: "Web Design", description: "A concept brand site for an architecture studio with editorial layouts.", tags: ["Figma", "UI/UX", "Motion"], hue: "orange" },
-  { id: "metric-board", title: "Metric Board", category: "Web Development", description: "A concept analytics dashboard with live charts and role-based access.", tags: ["React", "TypeScript", "Charts"], hue: "navy" },
+  { id: "nova-commerce", title: "Nova Commerce", category: "Web Development", description: "A concept headless storefront with fast product search and a one-page checkout.", tags: ["React", "Shopify", "Node.js"], hue: "blue", image: "/images/projects/nova-commerce.jpg" },
+  { id: "pulse-assist", title: "Pulse Assist", category: "AI & Automation", description: "A concept support assistant that answers questions from a company knowledge base.", tags: ["Python", "AI", "API"], hue: "cyan", image: "/images/projects/pulse-assist.jpg" },
+  { id: "terra-studio", title: "Terra Studio", category: "Web Design", description: "A concept brand site for an architecture studio with editorial layouts.", tags: ["Figma", "UI/UX", "Editorial"], hue: "orange", image: "/images/projects/terra-studio.jpg" },
+  { id: "metric-board", title: "Metric Board", category: "Web Development", description: "A concept analytics dashboard with live charts and role-based access.", tags: ["React", "TypeScript", "Charts"], hue: "navy", image: "/images/projects/metric-board.jpg" },
   { id: "bloom-growth", title: "Bloom Growth", category: "Digital Marketing", description: "A concept SEO and content strategy for a local wellness brand.", tags: ["SEO", "Content", "Analytics"], hue: "orange" },
   { id: "docuflow", title: "DocuFlow", category: "AI & Automation", description: "A concept invoice-reading workflow that files documents automatically.", tags: ["AI", "Automation", "Python"], hue: "blue" },
   { id: "learnly", title: "Learnly", category: "Web Design", description: "A concept learning platform interface with clear course progress.", tags: ["Figma", "Design System"], hue: "cyan" },

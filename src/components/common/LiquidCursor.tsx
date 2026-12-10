@@ -7,6 +7,7 @@ interface Ripple {
   maxR: number;
   alpha: number;
   warm: boolean;
+  delay: number;
 }
 
 const INTERACTIVE_SELECTOR = "a, button, [role='button'], [role='tab'], summary, label[for]";
@@ -81,10 +82,10 @@ export function LiquidCursor() {
       if (lensRef.current) lensRef.current.style.opacity = show ? "1" : "0";
     };
 
-    const spawnRipple = (x: number, y: number, maxR: number, alpha: number) => {
+    const spawnRipple = (x: number, y: number, maxR: number, alpha: number, delay = 0) => {
       warmToggle = !warmToggle;
-      ripples.push({ x, y, r: 6, maxR, alpha, warm: warmToggle });
-      if (ripples.length > 24) ripples.shift();
+      ripples.push({ x, y, r: 6, maxR, alpha, warm: warmToggle, delay });
+      if (ripples.length > 44) ripples.shift();
     };
 
     const tick = (now: number) => {
@@ -110,9 +111,13 @@ export function LiquidCursor() {
         const stepScale = dt * 60;
         for (let i = ripples.length - 1; i >= 0; i--) {
           const rp = ripples[i]!;
-          rp.r += ((rp.maxR - rp.r) * 0.09 + 0.45) * stepScale;
-          rp.alpha *= Math.pow(0.92, stepScale);
-          if (rp.alpha < 0.02 || rp.r >= rp.maxR) {
+          if (rp.delay > 0) {
+            rp.delay = Math.max(0, rp.delay - dt);
+            continue;
+          }
+          rp.r += ((rp.maxR - rp.r) * 0.045 + 0.24) * stepScale;
+          rp.alpha *= Math.pow(0.962, stepScale);
+          if (rp.alpha < 0.015 || rp.r >= rp.maxR) {
             ripples.splice(i, 1);
             continue;
           }
@@ -165,10 +170,11 @@ export function LiquidCursor() {
       syncVisibility();
       applyDotTransform();
 
-      if (!hiddenForInput && Math.hypot(targetX - lastSpawnX, targetY - lastSpawnY) > 26) {
+      if (!hiddenForInput && Math.hypot(targetX - lastSpawnX, targetY - lastSpawnY) > 28) {
         lastSpawnX = targetX;
         lastSpawnY = targetY;
-        spawnRipple(targetX, targetY, 34, 0.4);
+        spawnRipple(targetX, targetY, 36, 0.42, 0);
+        spawnRipple(targetX, targetY, 48, 0.28, 0.08);
       }
       ensureLoop();
     };
@@ -182,8 +188,9 @@ export function LiquidCursor() {
       applyDotTransform();
       applyLensTransform();
       if (!hiddenForInput) {
-        spawnRipple(e.clientX, e.clientY, 46, 0.55);
-        spawnRipple(e.clientX, e.clientY, 28, 0.42);
+        spawnRipple(e.clientX, e.clientY, 40, 0.55, 0);
+        spawnRipple(e.clientX, e.clientY, 54, 0.4, 0.07);
+        spawnRipple(e.clientX, e.clientY, 68, 0.26, 0.14);
       }
       ensureLoop();
     };

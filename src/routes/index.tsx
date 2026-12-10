@@ -21,8 +21,19 @@ export const Route = createFileRoute("/")({
 function Home() {
   const ref = useReveal<HTMLDivElement>();
   return (
-    <div ref={ref}>
-      <HomeHero /><StatsMarquee /><AboutPreview /><ServicesShowcase /><TechnologySection /><FeaturedProjects /><CoursesPreview /><WhyChooseUs /><Workflow /><Testimonials /><HomeFAQ /><FinalCTA />
+    <div ref={ref} className="bg-white">
+      <HomeHero />
+      <StatsMarquee />
+      <ServicesShowcase />
+      <TechnologySection />
+      <Workflow />
+      <FeaturedProjects />
+      <CoursesPreview />
+      <AboutPreview />
+      <WhyChooseUs />
+      <Testimonials />
+      <HomeFAQ />
+      <FinalCTA />
     </div>
   );
 }

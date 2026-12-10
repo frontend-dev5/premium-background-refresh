@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/** Renders gradient text with a smooth looping typing animation without layout shift. */
+/** Renders gradient text with a smooth looping typing animation without layout shift or cursor. */
 export function TypingGradient({ text, className }: { text: string; className?: string }) {
   const [count, setCount] = useState(text.length);
   const [active, setActive] = useState(false);

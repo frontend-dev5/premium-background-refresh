@@ -15,7 +15,7 @@ function Page() {
   return (
     <div ref={ref}>
       <PageHero badge="Courses" title="Courses" text="Practical, project-based courses in technology and design." />
-      <section className="container-x grid gap-6 py-20 md:grid-cols-3">{courses.map((c) => <CourseCard key={c.slug} course={c} />)}</section>
+      <section id="courses-list" className="container-x grid gap-6 py-20 md:grid-cols-3">{courses.map((c) => <CourseCard key={c.slug} course={c} />)}</section>
       <FinalCTA />
     </div>
   );

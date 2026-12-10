@@ -14,7 +14,7 @@ function Page() {
   return (
     <div ref={ref}>
       <PageHero badge="Contact" title="Contact" text="Tell us about your project — email info@breepsobiz.com." />
-      <section className="container-x py-16 text-lg">Email us at <a className="text-primary underline" href="mailto:info@breepsobiz.com">info@breepsobiz.com</a>. A full contact form is coming next.</section>
+      <section id="contact-info" className="container-x py-16 text-lg">Email us at <a className="text-primary underline" href="mailto:info@breepsobiz.com">info@breepsobiz.com</a>. A full contact form is coming next.</section>
       <FinalCTA />
     </div>
   );
