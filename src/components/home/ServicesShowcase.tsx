@@ -20,7 +20,7 @@ export function ServicesShowcase() {
     <section className="container-x py-24">
       <SectionHeading eyebrow="What we do" title={<>Services built around <TypingGradient text="your growth" /></>} />
       <div className="mt-14 grid gap-6 lg:grid-cols-[0.9fr_1.3fr]">
-        <div className="flex flex-col" role="tablist" aria-label="Services">
+        <div className="flex flex-col justify-center" role="tablist" aria-label="Services">
           {services.map((item, i) => (
             <button
               key={item.id}
