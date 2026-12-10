@@ -7,9 +7,9 @@ const styles: Record<Variant, string> = {
   primary:
     "border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] text-white hover:border-[var(--dark)] hover:bg-[var(--dark)] hover:text-white shadow-soft",
   accent:
-    "border-transparent bg-warm-gradient text-white hover:brightness-110 shadow-soft",
+    "border-transparent bg-warm-gradient text-white shadow-soft",
   outline:
-    "border-[var(--color-light-gray)] bg-white/80 text-[var(--color-dark-navy)] hover:border-[var(--color-primary-blue)] hover:text-[var(--color-primary-blue)] backdrop-blur",
+    "border-[var(--color-light-gray)] bg-white text-[var(--color-dark-navy)] hover:border-[var(--color-primary-blue)] hover:text-[var(--color-primary-blue)]",
   light:
     "border-white bg-white text-[var(--color-dark-navy)] hover:border-[var(--color-accent-yellow)] hover:bg-[var(--color-accent-yellow)] hover:text-white",
 };
@@ -19,13 +19,13 @@ export function CtaLink({ variant = "primary", className, children, ...props }: 
     <Link
       {...props}
       className={cn(
-        "group inline-flex items-center gap-2.5 rounded-[100px] border px-6 py-3 text-base font-bold transition-all duration-300",
+        "inline-flex items-center gap-2.5 rounded-[100px] border px-6 py-3 text-base font-bold",
         styles[variant],
         className,
       )}
     >
       {children}
-      <span className="grid size-7 place-items-center rounded-full bg-current/10 transition-transform duration-300 group-hover:rotate-45">
+      <span className="grid size-7 place-items-center rounded-full bg-current/10">
         <ArrowUpRight className="size-4" />
       </span>
     </Link>

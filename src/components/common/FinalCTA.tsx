@@ -1,19 +1,26 @@
 import { CtaLink } from "./Button";
-import { Aurora, Waves } from "./Backdrop";
 
-export function FinalCTA({ title = "Have an Idea? Let's Build Something Great.", text = "Tell us what you're planning. We'll help you shape it, design it and bring it to life." }: { title?: string; text?: string }) {
+export function FinalCTA({
+  title = "Have an Idea? Let's Build Something Great.",
+  text = "Tell us what you're planning. We'll help you shape it, design it and bring it to life.",
+}: {
+  title?: string;
+  text?: string;
+}) {
   return (
-    <section className="container-x py-24">
-      <div className="section-dark grain relative overflow-hidden rounded-[2.5rem] px-6 py-20 text-center md:px-16 md:py-28">
-        <Aurora />
-        <Waves />
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <h2 data-reveal>{title}</h2>
-          <p data-reveal="1" className="mx-auto mt-6 max-w-xl text-navy-foreground/70">{text}</p>
-          <div data-reveal="2" className="mt-10 flex flex-wrap justify-center gap-3">
-            <CtaLink to="/contact" variant="accent">Start a Project</CtaLink>
-            <CtaLink to="/services" variant="light">Explore Services</CtaLink>
-          </div>
+    <section id="final-cta" className="container-x bg-white py-20">
+      <div className="grid items-center gap-8 rounded-2xl border border-border bg-white p-8 shadow-soft md:p-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <span className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <span className="h-px w-8 bg-current" /> Start building
+          </span>
+          <h2>{title}</h2>
+          <p className="mt-4 max-w-xl text-muted-foreground">{text}</p>
+        </div>
+
+        <div className="flex flex-wrap gap-3 lg:justify-end">
+          <CtaLink to="/contact" variant="primary">Start a Project</CtaLink>
+          <CtaLink to="/services" variant="outline">Explore Services</CtaLink>
         </div>
       </div>
     </section>

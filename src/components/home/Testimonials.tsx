@@ -1,5 +1,5 @@
 import { Quote } from "lucide-react";
-import { SectionHeading } from "@/components/common/SectionHeading";
+import { Marquee } from "@/components/common/Marquee";
 
 // Sample placeholders — replace with real client testimonials.
 const samples = [
@@ -8,22 +8,63 @@ const samples = [
   { text: "Real feedback builds trust — swap this placeholder for an actual review.", name: "Client name", role: "Role, Company" },
 ];
 
+const outcomes = [
+  "Discovery & Roadmapping",
+  "Clean Production Code",
+  "AI Workflow Automation",
+  "Conversion-First Design",
+  "Hands-On Career Training",
+  "Dedicated Post-Launch Support",
+] as const;
+
 export function Testimonials() {
   return (
-    <section className="container-x py-28">
-      <SectionHeading center eyebrow="Testimonials" title="What our clients say" text="Sample placeholders — real testimonials coming soon." />
-      <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {samples.map((t, i) => (
-          <figure key={i} data-reveal={i} className="relative rounded-[1.75rem] border border-dashed border-border bg-card p-8">
-            <span className="absolute right-6 top-6 rounded-full bg-secondary px-3 py-1 text-xs text-muted-foreground">Sample</span>
-            <Quote className="size-8 text-accent" />
-            <blockquote className="mt-6 text-lg leading-relaxed">{t.text}</blockquote>
-            <figcaption className="mt-8 flex items-center gap-3">
-              <span className="size-11 rounded-full bg-brand-gradient" />
-              <span><span className="block font-semibold">{t.name}</span><span className="text-sm text-muted-foreground">{t.role}</span></span>
-            </figcaption>
-          </figure>
-        ))}
+    <section id="testimonials" className="container-x bg-white py-20">
+      <div className="border-t border-border pt-14">
+        <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <span className="h-px w-8 bg-current" /> Testimonials
+        </span>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2>What our clients say</h2>
+          <p className="text-base text-muted-foreground">Sample placeholders — real testimonials coming soon.</p>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {samples.map((t, i) => (
+            <figure key={i} className="flex flex-col justify-between rounded-xl border border-border bg-white p-7">
+              <div>
+                <div className="flex items-center justify-between">
+                  <Quote className="size-6 text-accent" />
+                  <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                    Sample 0{i + 1}
+                  </span>
+                </div>
+                <blockquote className="mt-5 text-base leading-relaxed text-navy">{t.text}</blockquote>
+              </div>
+              <figcaption className="mt-6 border-t border-border pt-4">
+                <span className="block font-semibold text-navy">{t.name}</span>
+                <span className="text-sm text-muted-foreground">{t.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        {/* Contained outcomes marquee inside container */}
+        <div className="mt-10 rounded-xl border border-border bg-white px-4 py-3.5">
+          <Marquee reverse speed={36}>
+            {outcomes.map((item, i) => (
+              <div key={item} className="flex shrink-0 items-center gap-3 whitespace-nowrap">
+                <span
+                  className="size-2 rounded-full"
+                  style={{ background: i % 2 ? "var(--color-primary-blue)" : "var(--color-accent-orange)" }}
+                />
+                <span className="text-sm font-semibold uppercase tracking-[0.14em] text-navy">
+                  {item}
+                </span>
+              </div>
+            ))}
+          </Marquee>
+        </div>
       </div>
     </section>
   );

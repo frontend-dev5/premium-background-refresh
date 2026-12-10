@@ -2,29 +2,46 @@ import { useState } from "react";
 import { projects, type Project } from "@/data/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectModal } from "@/components/projects/ProjectModal";
-import { SectionHeading } from "@/components/common/SectionHeading";
 import { CtaLink } from "@/components/common/Button";
 import { TypingGradient } from "@/components/common/TypingGradient";
 
-export function FeaturedProjects() {
+export function FeaturedProjects({ showAll = false }: { showAll?: boolean }) {
   const [open, setOpen] = useState<Project | null>(null);
-  const [a, b, c, d] = projects;
+  const items = showAll ? projects : projects.slice(0, 4);
+
   return (
-    <section className="container-x py-28">
-      <div className="flex flex-wrap items-end justify-between gap-8">
-        <SectionHeading eyebrow="Selected work" title={<>Ideas shaped into <TypingGradient text="products" /></>} text="Sample concept projects that show how we approach design, development and growth." />
-        <CtaLink to="/projects" variant="outline">View All Projects</CtaLink>
-      </div>
-      <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-x-8">
-        <div className="flex flex-col gap-12">
-          {a && <ProjectCard project={a} tall onOpen={() => setOpen(a)} />}
-          {c && <ProjectCard project={c} onOpen={() => setOpen(c)} />}
+    <section id="projects" className="container-x bg-white py-20">
+      <div className="grid gap-8 border-t border-border pt-12 lg:grid-cols-[0.42fr_1fr]">
+        <div>
+          <span className="text-5xl font-bold leading-none text-primary md:text-6xl">04</span>
+          <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Selected Work
+          </span>
         </div>
-        <div className="flex flex-col gap-12 md:pt-28">
-          {b && <ProjectCard project={b} onOpen={() => setOpen(b)} />}
-          {d && <ProjectCard project={d} tall onOpen={() => setOpen(d)} />}
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2>
+              Ideas shaped into <TypingGradient text="products" />
+            </h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+              Sample concept projects showing how we combine product strategy, design systems, and modern engineering.
+            </p>
+          </div>
+          {!showAll && <CtaLink to="/projects" variant="outline">View All Projects</CtaLink>}
         </div>
       </div>
+
+      <div className="mt-12 grid gap-5 sm:grid-cols-4 lg:grid-cols-4">
+        {items.map((project, index) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            index={index}
+            onOpen={() => setOpen(project)}
+          />
+        ))}
+      </div>
+
       <ProjectModal project={open} onClose={() => setOpen(null)} />
     </section>
   );
