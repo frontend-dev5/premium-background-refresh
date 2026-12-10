@@ -5,7 +5,7 @@ export function Counter({ to, suffix = "", duration = 1800 }: { to: number; suff
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
     setValue(0);
     const io = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
