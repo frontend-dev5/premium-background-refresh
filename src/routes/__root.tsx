@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import faviconPng from "../assets/imgs/favicon.png";
 import { Header } from "../components/common/Header";
 import { Footer } from "../components/common/Footer";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -97,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: faviconPng, type: "image/png" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" },
     ],
   }),

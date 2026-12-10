@@ -493,3 +493,16 @@
     transform: translateX(-100%);
   }
 }
+
+.footer-word {
+  letter-spacing: -0.06em;
+  color: #0000;
+  white-space: nowrap;
+  background: linear-gradient(oklch(100% 0 0 / 0.14), #0000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin: 72px 0 32px;
+  font-size: clamp(4rem, 15vw, 15rem);
+  font-weight: 700;
+  line-height: 1;
+}
