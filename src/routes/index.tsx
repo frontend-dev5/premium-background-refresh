@@ -1,23 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useReveal } from "@/hooks/use-reveal";
+import { HomeHero } from "@/components/home/HomeHero";
+import { StatsMarquee } from "@/components/home/StatsMarquee";
+import { AboutPreview } from "@/components/home/AboutPreview";
+import { ServicesShowcase } from "@/components/home/ServicesShowcase";
+import { TechnologySection } from "@/components/home/TechnologySection";
+import { FeaturedProjects } from "@/components/home/FeaturedProjects";
+import { CoursesPreview } from "@/components/home/CoursesPreview";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
+import { Workflow } from "@/components/home/Workflow";
+import { Testimonials } from "@/components/home/Testimonials";
+import { HomeFAQ } from "@/components/home/HomeFAQ";
+import { FinalCTA } from "@/components/common/FinalCTA";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({ meta: [{ title: "Breep Sofbiz — Build Your Digital Future" }, { name: "description", content: "Web development, design, AI automation and digital marketing by Breep Sofbiz." }, { property: "og:title", content: "Breep Sofbiz" }, { property: "og:description", content: "Build your digital future with Breep Sofbiz." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const ref = useReveal<HTMLDivElement>();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div ref={ref}>
+      <HomeHero /><StatsMarquee /><AboutPreview /><ServicesShowcase /><TechnologySection /><FeaturedProjects /><CoursesPreview /><WhyChooseUs /><Workflow /><Testimonials /><HomeFAQ /><FinalCTA />
     </div>
   );
 }
